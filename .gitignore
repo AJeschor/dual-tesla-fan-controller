@@ -1,0 +1,32 @@
+# Rust build artifacts
+/target/
+**/*.rs.bk
+*.pdb
+
+# Runtime logs (the directory and its README are kept)
+/logs/*
+!/logs/.gitkeep
+!/logs/README.md
+
+# Machine-local configuration; config.example.toml is the tracked template
+/config/config.toml
+/config/*.local.toml
+*.local.toml
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+
+# Editors and IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Cargo.lock is intentionally committed: this crate produces a binary.

@@ -1,0 +1,13 @@
+[package]
+name = "dual-tesla-fan-controller"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Controls two PWM fans from the temperatures of two NVIDIA Tesla GPUs"
+license = "MIT"
+readme = "README.md"
+publish = false
+
+# Runtime dependencies are added in later stages. The crate currently builds
+# with the standard library only.
+[dependencies]

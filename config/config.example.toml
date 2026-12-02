@@ -1,0 +1,7 @@
+# Example configuration for dual-tesla-fan-controller.
+#
+# The schema is intentionally undefined at this stage. Keys, thresholds, fan
+# mappings, and device identifiers are added in the configuration stage, after
+# they have been verified on the target machine.
+#
+# Copy this file to config.toml (git-ignored) once the schema exists.
