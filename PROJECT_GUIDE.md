@@ -6,9 +6,9 @@ two NVIDIA Tesla GPUs and drives two PWM fans from the hotter GPU's temperature.
 
 | Field | Value |
 | --- | --- |
-| Document version | 1.0 |
+| Document version | 1.1 |
 | Status | Active — Stage 1.3; awaiting owner approval |
-| Last updated | 2026-12-01 |
+| Last updated | 2026-12-19 |
 | Scope | Project-wide objectives, hardware baseline, control rules, architecture, safety, workflow |
 | Owner | Project owner (repository maintainer) |
 | Review trigger | Any stage gate, hardware change, or safety-relevant code change |
@@ -34,7 +34,7 @@ Record the conflict and fix it in the same change; do not silently follow one
 document.
 
 Any statement about the machine, its Linux interfaces, or test outcomes must
-carry one of the evidence tags defined in §11.
+carry one of the evidence tags defined in §9.
 
 ## 2. Project objective
 
@@ -54,7 +54,7 @@ chassis fan management, remote telemetry, and GUI tooling.
 ## 3. Hardware configuration
 
 All entries below are project-provided specifications. They describe the
-intended machine, not verified Linux behavior. Evidence tags apply per §11.
+intended machine, not verified Linux behavior. Evidence tags apply per §9.
 
 ### 3.1 Platform
 
@@ -75,7 +75,7 @@ intended machine, not verified Linux behavior. Evidence tags apply per §11.
 | Item | Specification | Evidence |
 | --- | --- | --- |
 | Fans | 2 × HA8020H12SB-Z, each 12 V / 0.3 A | OBSERVED (provided) |
-| Connection | Both fans on one 4-pin PWM splitter | OBSERVED (provided); splitter model UNRESOLVED `[PHW-10]` |
+| Connection | Both fans on one 4-pin PWM splitter | OBSERVED (provided); splitter model UNRESOLVED `[PHW-09]` |
 | Motherboard header | ASUS H_AMP | OBSERVED (provided) |
 | Header rating | 12 V, 3 A, 36 W | OBSERVED (provided) |
 | Combined fan load | 0.6 A nominal, 7.2 W nominal | Derived from provided values |
@@ -83,7 +83,7 @@ intended machine, not verified Linux behavior. Evidence tags apply per §11.
 
 Load is nominally 20% of the header's rated current and power by simple
 arithmetic. This says nothing about splitter quality, cable rating, inrush
-current, or stalled-fan current; those remain unverified `[PHW-10]`.
+current, or stalled-fan current; those remain unverified `[PHW-09]`.
 
 ### 3.3 What is not yet known
 
@@ -186,7 +186,7 @@ response, acoustic behavior, steady-state GPU temperatures, and time to cool
 after load removal. Results belong in
 [`docs/FAN_CONTROL_ALGORITHM.md`](docs/FAN_CONTROL_ALGORITHM.md) and
 [`docs/DEVELOPMENT_LOG.md`](docs/DEVELOPMENT_LOG.md). Fan behavior data is
-unresolved `[PHW-12]` `[PHW-13]`.
+unresolved `[PHW-11]` `[PHW-12]`.
 
 ## 6. Technical architecture
 
@@ -352,7 +352,7 @@ one fan, and some splitters forward none. Consequences:
 
 - One RPM value cannot confirm that both fans are turning.
 - Zero RPM may mean a stalled fan, an unconnected tach wire, or a splitter
-  without tach support `[PHW-10]`.
+  without tach support `[PHW-09]`.
 - RPM is never used as the primary feedback signal for the control loop.
 - Verification of both fans requires physical inspection or independent
   measurement during commissioning.
@@ -604,9 +604,12 @@ These rules apply to any AI agent or human contributor making changes.
 
 ### 12.2 After modifying files
 
-1. Run formatting checks: `cargo fmt --check`.
-2. Run lint and tests: `cargo clippy --all-targets -- -D warnings`,
-   `cargo test`.
+1. Run the verification suite and confirm each result:
+   `cargo fmt --check`, `cargo check`,
+   `cargo clippy --all-targets --all-features -- -D warnings`, `cargo test`,
+   and `cargo doc --no-deps`. Report any check that was not run, and why.
+2. Keep rustdoc comments (`//!` module docs, `///` item docs) accurate for
+   every changed public item.
 3. Update affected documentation, including safety-relevant documents.
 4. Record decisions, evidence, and gate approvals in the development log.
 5. Summarize every modified file.
@@ -693,3 +696,4 @@ test plan and rollback procedure.
 | Version | Date | Change |
 | --- | --- | --- |
 | 1.0 | 2026-12-01 | Initial authoritative guide created at Stage 1.3 |
+| 1.1 | 2026-12-19 | Corrected evidence-tag section references (§11 → §9) and placeholder IDs in §3.2, §5.4, §7.6 to match the register; aligned §12.2 verification with the full check suite |

@@ -1,30 +1,36 @@
 # dual-tesla-fan-controller
 
 Rust daemon for Debian 13 (Trixie) that controls two PWM fans based on the
-temperatures of two NVIDIA Tesla GPUs.
+temperatures of two NVIDIA Tesla GPUs. Both fans share one motherboard PWM
+header through a splitter, so they receive a single duty value derived from the
+hotter GPU.
 
 ## Primary objective
 
-Keep each Tesla GPU within a configured thermal envelope by continuously reading
-GPU temperature telemetry, evaluating a fan curve, and applying the resulting
-PWM duty to the corresponding fan through Linux `hwmon`, with fail-safe
-behaviour when inputs or actuators are unavailable.
+Keep both Tesla GPUs within a configured thermal envelope by continuously
+reading GPU temperature telemetry, evaluating a fan curve on the hotter of the
+two readings, and applying the resulting PWM duty to the shared fan header
+through Linux `hwmon`, failing toward cooling when inputs or actuators are
+unavailable.
 
 ## Main hardware components (planned)
 
 | Component | Role |
 | --- | --- |
 | Two NVIDIA Tesla GPUs | Temperature sources |
-| Two PWM-capable fans | Cooling actuators |
-| Linux `hwmon` / sysfs PWM interface | Fan discovery and duty control |
+| Two PWM-capable fans on one splitter | Cooling actuators driven by a single PWM signal |
+| Linux `hwmon` / sysfs PWM interface | Header discovery and duty control |
 | Host running Debian 13 (Trixie) | Deployment target |
 
-Specific models, GPU identifiers, `hwmon` paths, and PWM channel mappings are
-recorded from the target machine during later stages; none are assumed here.
+The intended models are listed in [`PROJECT_GUIDE.md`](PROJECT_GUIDE.md) §3 as
+provided specifications, not verified facts. GPU identifiers, `hwmon` paths,
+and the PWM channel are recorded from the target machine during later stages;
+none are assumed here.
 
 ## Key planned features
 
-- Independent or mapped GPU-to-fan control loops.
+- One control loop driven by `max(T_P40, T_M40)`; per-fan control is a
+  non-goal for this phase.
 - Configurable temperature-to-duty curves with validation.
 - Safety limits, fail-safe fan behaviour, and controlled shutdown/recovery.
 - Structured logging for runtime and diagnostics.
@@ -34,10 +40,11 @@ recorded from the target machine during later stages; none are assumed here.
 
 ## Current development status
 
-**Stage 1.2 complete — scaffold and directory documentation only.** The
-repository, Cargo crate, module layout, and per-directory READMEs exist. No GPU
-monitoring, `hwmon` access, fan control, configuration parsing, or service
-installation is implemented yet.
+**Stages 1–3 complete; the project guide awaits owner approval (gate G1).**
+The repository, Cargo crate, module layout, per-directory READMEs, and
+[`PROJECT_GUIDE.md`](PROJECT_GUIDE.md) exist. No GPU monitoring, `hwmon` access,
+fan control, configuration parsing, or service installation is implemented
+yet. The roadmap and stage criteria are in `PROJECT_GUIDE.md` §10.
 
 ## Directory overview
 
@@ -61,23 +68,27 @@ installation is implemented yet.
 
 ## Build and test
 
-Requires Rust stable at or above the `rust-version` in [`Cargo.toml`](Cargo.toml)
-(1.85). No runtime dependencies are declared yet.
+Requires a stable Rust toolchain at or above the `rust-version` in
+[`Cargo.toml`](Cargo.toml) (1.85), with `rustfmt` and `clippy` installed. No
+toolchain file is pinned yet. No runtime dependencies are declared.
 
 ```sh
-# Build (implemented)
+# Build
 cargo build
 
 # Run the scaffold binary (prints name/version only; no hardware access)
 cargo run
 
-# Checks (available now; test coverage is added in later stages)
+# Verification suite (run all before considering a change complete)
 cargo fmt --check
-cargo clippy --all-targets -- -D warnings
+cargo check
+cargo clippy --all-targets --all-features -- -D warnings
 cargo test
+cargo doc --no-deps      # API docs in target/doc/dual_tesla_fan_controller/
 ```
 
 `cargo test` currently passes with zero tests because no test cases have been
-written yet. Hardware-in-the-loop validation is planned; see
+written yet. `Cargo.toml` enables the `missing_docs` lint, so undocumented
+public items show up as warnings. Hardware-in-the-loop validation is planned; see
 [`tests/README.md`](tests/README.md). For contribution conventions, see
 [`CONTRIBUTING.md`](CONTRIBUTING.md).

@@ -20,7 +20,8 @@ describes what each document owns.
 | [TROUBLESHOOTING.md](TROUBLESHOOTING.md) | Troubleshooting | Symptom-driven diagnostics for GPU telemetry, `hwmon` discovery, PWM writes, service failures, and logs. |
 | [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md) | Development record | Dated, append-only record of decisions, measurements, experiments, and deviations. |
 
-All documents are placeholders until their stage is executed.
+All documents are placeholders until their stage is executed. Each placeholder
+states what it owns, which stage fills it, and where the interim reference is.
 
 ## Documentation categories
 

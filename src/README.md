@@ -16,16 +16,16 @@ without GPUs or fans.
 | Module | Responsibility |
 | --- | --- |
 | `config.rs` | Deserialize TOML into typed configuration, apply defaults, and validate ranges and cross-field relationships before startup. |
-| `gpu_monitor.rs` | Read-only acquisition of GPU temperature telemetry, plus the `GpuSource`-style abstraction that lets tests supply synthetic readings. |
-| `hwmon.rs` | Linux `hwmon` discovery and PWM actuation: locate devices, verify channels, read `pwm*`/`fan*_input`, and write duty values. All sysfs paths are resolved at runtime, never hard-coded. |
-| `fan_controller.rs` | The control loop: sample temperatures, consult the curve, apply safety overrides, and drive actuators at a fixed cadence. Coordinates modules; contains no low-level I/O. |
+| `gpu_monitor.rs` | Read-only acquisition of GPU temperature and identity (UUID, PCI BDF, model) through NVML, behind a `GpuSource`-style abstraction that lets tests supply synthetic readings. |
+| `hwmon.rs` | Linux `hwmon` discovery and PWM actuation: locate the device, verify the single PWM channel that drives both fans, read `pwm*`/`fan*_input`, and write duty values. All sysfs paths are resolved at runtime, never hard-coded. |
+| `fan_controller.rs` | The control loop: sample both temperatures, evaluate the curve on the hotter one, apply safety overrides, and drive the actuator at a fixed cadence. Coordinates modules; contains no low-level I/O. |
 | `fan_curve.rs` | Pure temperature-to-duty mapping: control points, interpolation, clamping, and optional hysteresis/smoothing. Deterministic and easily unit-tested. |
 | `safety.rs` | Safety policy: limits, fault detection, fail-safe duty, and escalation decisions. Evaluated before any actuator write. |
 | `logging.rs` | Logging initialisation and formatting for runtime and diagnostics; no decision logic. |
 | `errors.rs` | Shared error types and conversions used across modules, keeping failure modes explicit and testable. |
 
-Every module is currently an empty placeholder; names describe intended
-responsibilities, not implemented behaviour.
+Every module is currently an empty placeholder. Its `//!` documentation states
+the planned responsibility and says explicitly that nothing is implemented.
 
 ## Interaction rules
 
@@ -66,9 +66,13 @@ gpu_monitor   -> errors
 - Keep pure calculations free of I/O and `unwrap`-style panics.
 - Add unit tests in `#[cfg(test)]` modules beside the code; integration tests go
   in [`tests/`](../tests/README.md).
-- Document public items and safety-relevant invariants.
-- Run `cargo fmt`, `cargo clippy --all-targets -- -D warnings`, and `cargo test`
-  before committing.
+- Document every module with `//!` and every public item with `///`, including
+  `# Errors` and `# Panics` sections where relevant; the `missing_docs` lint is
+  enabled in `Cargo.toml`.
+- Document safety-relevant invariants at the point where they are enforced.
+- Before committing, run `cargo fmt --check`, `cargo check`,
+  `cargo clippy --all-targets --all-features -- -D warnings`, `cargo test`, and
+  `cargo doc --no-deps`.
 
 ## Related directories
 

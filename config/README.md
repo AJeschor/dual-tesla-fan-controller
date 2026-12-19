@@ -26,7 +26,7 @@ the schema reference will live in [`docs/CONFIGURATION.md`](../docs/CONFIGURATIO
 | Category | Typical contents |
 | --- | --- |
 | GPU selection | Which two Tesla GPUs to monitor; identity fields verified on the target machine |
-| Fan/PWM mapping | Which `hwmon` PWM output controls which fan; mapping verified on the target machine |
+| Fan/PWM channel | The single `hwmon` PWM output that drives both fans through the splitter; verified on the target machine |
 | Fan curve | Temperature points, duty outputs, interpolation/hysteresis parameters |
 | Safety | Temperature/failure limits, fail-safe duty, shutdown behaviour |
 | Runtime | Poll interval, logging level/path, dry-run or diagnostic mode flags |

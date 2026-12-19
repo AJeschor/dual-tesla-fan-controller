@@ -28,5 +28,6 @@
 # OS metadata
 .DS_Store
 Thumbs.db
+.directory
 
 # Cargo.lock is intentionally committed: this crate produces a binary.

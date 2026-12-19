@@ -8,6 +8,12 @@ license = "MIT"
 readme = "README.md"
 publish = false
 
-# Runtime dependencies are added in later stages. The crate currently builds
-# with the standard library only.
+# Runtime dependencies are added only when a stage implements the module that
+# needs them, each with a written justification (PROJECT_GUIDE.md §6.5). The
+# crate currently builds with the standard library only.
 [dependencies]
+
+# Warn when a public item lacks documentation, so `cargo doc` output stays
+# complete as placeholder modules are filled in.
+[lints.rust]
+missing_docs = "warn"
