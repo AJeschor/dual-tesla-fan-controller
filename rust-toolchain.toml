@@ -1,0 +1,6 @@
+# Pinned toolchain for reproducible local and CI builds.
+# Keep in sync with `rust-version` in Cargo.toml (MSRV: 1.85, Debian 13).
+[toolchain]
+channel = "1.85"
+profile = "minimal"
+components = ["rustfmt", "clippy"]

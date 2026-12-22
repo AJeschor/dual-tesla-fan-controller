@@ -40,11 +40,14 @@ none are assumed here.
 
 ## Current development status
 
-**Stages 1–3 complete; the project guide awaits owner approval (gate G1).**
-The repository, Cargo crate, module layout, per-directory READMEs, and
-[`PROJECT_GUIDE.md`](PROJECT_GUIDE.md) exist. No GPU monitoring, `hwmon` access,
-fan control, configuration parsing, or service installation is implemented
-yet. The roadmap and stage criteria are in `PROJECT_GUIDE.md` §10.
+**G1 approved (2026-12-22). Simulation-only groundwork is in progress.**
+The repository, toolchain pin (`rust-toolchain.toml`), CI, module layout, and
+[`PROJECT_GUIDE.md`](PROJECT_GUIDE.md) exist. Pure, hardware-independent logic is
+implemented and unit-tested for `fan_curve`, `safety`, `config` validation, and
+`errors`; no GPU/NVML access, no `hwmon` sysfs access, no PWM writes, and no
+service installation is implemented. Hardware-specific stages (4–7) remain
+blocked until the target Tesla PC is available. The roadmap is in
+`PROJECT_GUIDE.md` §10.
 
 ## Directory overview
 

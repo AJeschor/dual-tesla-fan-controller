@@ -6,9 +6,9 @@ two NVIDIA Tesla GPUs and drives two PWM fans from the hotter GPU's temperature.
 
 | Field | Value |
 | --- | --- |
-| Document version | 1.1 |
-| Status | Active — Stage 1.3; awaiting owner approval |
-| Last updated | 2026-12-19 |
+| Document version | 1.2 |
+| Status | Active — G1 approved; simulation-only groundwork authorized pre-G2 |
+| Last updated | 2026-12-22 |
 | Scope | Project-wide objectives, hardware baseline, control rules, architecture, safety, workflow |
 | Owner | Project owner (repository maintainer) |
 | Review trigger | Any stage gate, hardware change, or safety-relevant code change |
@@ -432,7 +432,7 @@ entry. Until then, all work is read-only or simulated.
 | --- | --- | --- |
 | 1 | Create project structure | Complete |
 | 2 | Write directory README files | Complete |
-| 3 | Write this central project guide | Complete, pending approval |
+| 3 | Write this central project guide | Complete — G1 approved 2026-12-22 |
 | 4 | Complete hardware inventory | Not started |
 | 5 | Establish GPU identities | Not started |
 | 6 | Investigate Super I/O and hwmon compatibility | Not started |
@@ -454,7 +454,7 @@ entry. Until then, all work is read-only or simulated.
 | --- | --- | --- | --- | --- |
 | 1 | Project structure | Git repository with Cargo crate, directories, placeholders, `.gitignore` | Required tree exists; `cargo build`, `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, and `cargo test` pass; no hardware access in code; status recorded | — |
 | 2 | Directory READMEs | Root and per-directory README files | Every directory explains purpose, responsibilities, file types, examples, relationships, and conventions; relative links resolve; no unimplemented file is described as existing | — |
-| 3 | Project guide | This document | Objectives, hardware baseline, control rules, architecture, safety, evidence system, roadmap with criteria, documentation standards, and AI workflow are present; placeholders registered; owner approval recorded | G1 |
+| 3 | Project guide | This document | Objectives, hardware baseline, control rules, architecture, safety, evidence system, roadmap with criteria, documentation standards, and AI workflow are present; placeholders registered; owner approval recorded | G1 (passed 2026-12-22) |
 | 4 | Hardware inventory | `docs/HARDWARE_INVENTORY.md` | Platform, GPUs, fans, header, splitter, and OS facts recorded with evidence tags; read-only commands documented; unknown items registered; no writes performed | — |
 | 5 | GPU identities | Inventory entries for both GPUs | UUID, BDF, and model recorded per GPU and matched to intended slots; stability confirmed by a second observation; no enumeration index used as identity | — |
 | 6 | Super I/O and hwmon | `docs/HARDWARE_COMPATIBILITY.md` | Super I/O device, bound driver, `hwmon` instance, chip name, PWM channels, and exposed tach channels recorded from the target; conflicts noted; read-only only | — |
@@ -474,7 +474,7 @@ entry. Until then, all work is read-only or simulated.
 
 | Gate | After stage | Decision |
 | --- | --- | --- |
-| G1 | 3 | Approve this guide before hardware discovery. |
+| G1 | 3 | Approve this guide before hardware discovery. **Passed 2026-12-22 (owner approval).** Simulation-only groundwork (curve/safety/config/traits/tests/docs), no hardware binding, no PWM writes, is explicitly authorized before G2. |
 | G2 | 7 | Proceed with software implementation, or redesign if H_AMP PWM is not controllable. |
 | G3 | 14 | Authorize physical PWM writes. |
 | G4 | 15 | Accept commissioning evidence and authorize continuous operation. |
@@ -696,4 +696,6 @@ test plan and rollback procedure.
 | Version | Date | Change |
 | --- | --- | --- |
 | 1.0 | 2026-12-01 | Initial authoritative guide created at Stage 1.3 |
+| 1.1 | 2026-12-19 | Consistency pass; corrected evidence/placeholder references; aligned module/readme wording with the single-channel design |
+| 1.2 | 2026-12-22 | G1 recorded as approved by owner; simulation-only pre-G2 groundwork explicitly authorized (no hardware binding, no PWM writes) |
 | 1.1 | 2026-12-19 | Corrected evidence-tag section references (§11 → §9) and placeholder IDs in §3.2, §5.4, §7.6 to match the register; aligned §12.2 verification with the full check suite |
